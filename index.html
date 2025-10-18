@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rimas Foods — Food Ordering System</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Rimas Foods — simple food ordering system website by Rimas Ahamad." />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🍽️</div>
+        <div>
+          <h1 class="brand-title">Rimas Foods</h1>
+          <div class="brand-sub">by <strong>Rimas Ahamad</strong></div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-link" data-nav="home">Home</button>
+        <button class="nav-link" data-nav="menu">Menu</button>
+        <button class="nav-link" data-nav="about">About</button>
+        <button class="nav-link" data-nav="contact">Contact</button>
+        <button class="cart-btn" data-nav="cart" title="Cart">
+          🛒 <span id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Home -->
+    <section class="view" id="view-home">
+      <div class="hero card">
+        <h2>Delicious, fast, and made with love.</h2>
+        <p>Welcome to <strong>Rimas Foods</strong> — your friendly neighborhood food ordering website crafted by <strong>Rimas Ahamad</strong>. Browse the menu, build your cart, and place your order in minutes.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-nav="menu">Order Now</button>
+          <button class="btn" data-nav="about">Learn More</button>
+        </div>
+      </div>
+
+      <div class="grid three">
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h3>Fast Checkout</h3>
+          <p>Clean, 3-step flow — Menu → Cart → Checkout.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🧾</div>
+          <h3>Transparent Pricing</h3>
+          <p>Tax & delivery are shown clearly before you place the order.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🧑‍🍳</div>
+          <h3>Chef-curated</h3>
+          <p>Hand-picked items by our team. Tasty, simple, satisfying.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="view" id="view-menu" hidden>
+      <div class="menu-header">
+        <h2>Menu</h2>
+        <div class="filters">
+          <input id="searchBox" class="input" placeholder="Search items..." />
+          <select id="categoryFilter" class="input">
+            <option value="">All Categories</option>
+            <option value="Burgers">Burgers</option>
+            <option value="Pasta">Pasta</option>
+            <option value="Rice">Rice</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Dessert">Dessert</option>
+          </select>
+        </div>
+      </div>
+      <div id="menuGrid" class="grid three"></div>
+    </section>
+
+    <!-- Cart -->
+    <section class="view" id="view-cart" hidden>
+      <h2>Your Cart</h2>
+      <div id="cartEmpty" class="card muted">Your cart is empty. Go to the <button class="link" data-nav="menu">menu</button> to add items.</div>
+      <div id="cartArea" class="cart-area" hidden>
+        <div id="cartList"></div>
+        <div class="summary card">
+          <h3>Summary</h3>
+          <div class="row"><span>Subtotal</span><span id="sumSubtotal">—</span></div>
+          <div class="row"><span>Tax (8%)</span><span id="sumTax">—</span></div>
+          <div class="row"><span>Delivery</span><span id="sumDelivery">—</span></div>
+          <div class="row total"><span>Total</span><span id="sumTotal">—</span></div>
+          <button class="btn primary" id="goCheckout">Go to Checkout →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout -->
+    <section class="view" id="view-checkout" hidden>
+      <h2>Checkout</h2>
+      <form id="checkoutForm" class="grid two">
+        <div class="card">
+          <h3>Customer</h3>
+          <label class="field">
+            <span>Name</span>
+            <input required class="input" name="name" placeholder="Your full name" value="Rimas Ahamad" />
+          </label>
+          <label class="field">
+            <span>Phone</span>
+            <input required class="input" name="phone" placeholder="+94..." />
+          </label>
+          <label class="field">
+            <span>Address</span>
+            <textarea required class="input" name="address" placeholder="Street, City, Postal Code"></textarea>
+          </label>
+          <label class="field">
+            <span>Notes</span>
+            <textarea class="input" name="notes" placeholder="Any special instructions?"></textarea>
+          </label>
+        </div>
+        <div class="card">
+          <h3>Order Summary</h3>
+          <div id="summaryItems"></div>
+          <div class="row"><span>Subtotal</span><span id="coSubtotal">—</span></div>
+          <div class="row"><span>Tax (8%)</span><span id="coTax">—</span></div>
+          <div class="row"><span>Delivery</span><span id="coDelivery">—</span></div>
+          <div class="row total"><span>Total</span><span id="coTotal">—</span></div>
+          <label class="field">
+            <span>Payment</span>
+            <select class="input" name="payment" required>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+              <option value="Card on Delivery">Card on Delivery</option>
+            </select>
+          </label>
+          <button class="btn primary" type="submit">Place Order</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Success -->
+    <section class="view" id="view-success" hidden>
+      <div class="card big-center">
+        <div class="icon big">✅</div>
+        <h2>Order Placed!</h2>
+        <p>Thanks, <strong id="successName">Rimas Ahamad</strong>. Your order <code id="successOrderId"></code> has been placed.</p>
+        <p>We’ve saved this order in your browser. You can close the page or go back to the <button class="link" data-nav="menu">menu</button>.</p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="view" id="view-about" hidden>
+      <h2>About Rimas Foods</h2>
+      <div class="card">
+        <p><strong>Rimas Foods</strong> is a demo food ordering website handcrafted by <strong>Rimas Ahamad</strong>. It’s a simple, local-only project: no server, no downloads — everything runs in your browser.</p>
+        <ul class="bullets">
+          <li>Browse menu items with categories and search.</li>
+          <li>Add to cart, change quantities, remove items.</li>
+          <li>Checkout with a clean summary and totals (tax + delivery).</li>
+          <li>Order saved to your browser for reference.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="view" id="view-contact" hidden>
+      <h2>Contact</h2>
+      <div class="card">
+        <p>Questions or feedback? This demo is authored by <strong>Rimas Ahamad</strong>.</p>
+        <p><span class="icon">📧</span> Email: hello@example.com</p>
+        <p><span class="icon">📍</span> City: Colombo</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> <strong>Rimas Ahamad</strong> • Rimas Foods</div>
+      <div class="tiny">Built with plain HTML/CSS/JS — no external libraries.</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
